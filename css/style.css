@@ -328,3 +328,82 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .contact-card { padding: 40px 20px; }
   .section { padding: 56px 0; }
 }
+
+/* ---------- Phone refinements ---------- */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 72px; }
+  .container { width: calc(100% - 40px); }
+
+  /* Lighter effects: heavy blur and glass cards make scrolling janky on phones */
+  .bg-blobs span { filter: blur(60px); animation: none; }
+  .card { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-solid); }
+  .card:hover, .chip:hover, .btn:hover { transform: none; }
+
+  /* Bigger tap targets in the header */
+  .nav-inner { gap: 12px; }
+  .lang-switch button { padding: 7px 12px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .nav-links a { font-size: 1rem; padding: 12px 14px; }
+
+  /* Hero: keep photo and name centred, long text left-aligned for easy reading */
+  .hero { padding: 28px 0 8px; }
+  .hero-grid { gap: 24px; }
+  .photo-ring { width: 168px; }
+  .photo-ring::after { inset: -10px; }
+  .hero h1 { font-size: 2rem; }
+  .roles { gap: 6px; margin: 12px 0 16px; }
+  .roles span { font-size: 0.88rem; padding: 4px 12px; }
+  .lead { text-align: left; font-size: 1rem; line-height: 1.7; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .cta .btn { justify-content: center; padding: 13px 14px; font-size: 0.92rem; }
+  .cta .btn:last-child { grid-column: 1 / -1; }
+
+  /* Education card: left-aligned, meta pills on top */
+  .edu-card { margin-top: 32px; text-align: left; align-items: flex-start; gap: 14px; }
+  .edu-card > div:nth-child(2) { width: 100%; }
+  .edu-meta { order: -1; flex-wrap: wrap; justify-content: flex-start; width: 100%; }
+  .edu-icon { display: none; }
+
+  /* Sections: tighter rhythm */
+  .section { padding: 40px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2::after { margin-top: 10px; }
+
+  /* Experience: slimmer timeline so cards get more width */
+  .org + .org { margin-top: 28px; }
+  .org-head { gap: 12px; margin-bottom: 14px; }
+  .org-logo { width: 48px; height: 48px; border-radius: 12px; }
+  .org-name { font-size: 1.05rem; }
+  .timeline { padding-left: 20px; }
+  .timeline::before { left: 4px; }
+  .timeline-item::before { left: -21px; top: 24px; width: 13px; height: 13px; }
+  .timeline-item + .timeline-item { margin-top: 14px; }
+  .role-head { gap: 8px; margin-bottom: 12px; }
+  .stats { gap: 8px; }
+  .stats li { padding: 10px 8px; }
+  .stats strong { font-size: 1.3rem; }
+  .extras-grid { gap: 28px; margin-top: 28px; }
+  .extras-grid .card + .card { margin-top: 14px; }
+
+  /* Projects & skills */
+  .project-grid, .skills-grid { gap: 16px; }
+  .project h3 { font-size: 1.3rem; }
+  .project-num { font-size: 1.8rem; }
+  .project-top { gap: 10px; }
+  .project-top .pill { white-space: normal; text-align: right; }
+  .card h3 { font-size: 1.08rem; }
+
+  /* Contact: full-width, left-aligned rows that are easy to tap */
+  .contact-card { padding: 32px 18px; border-radius: 22px; }
+  .contact-list { flex-direction: column; align-items: stretch; gap: 10px; }
+  .contact-list a, .contact-list .static { display: flex; padding: 13px 16px; border-radius: 14px; }
+  .contact-list svg { flex: none; }
+  .footer { padding: 8px 0 32px; }
+}
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 28px); }
+  .hero h1 { font-size: 1.8rem; }
+  .card { padding: 16px; }
+  .cta .btn { font-size: 0.88rem; padding: 12px 10px; }
+}
